@@ -1,0 +1,9 @@
+streamlit==1.35.0
+sentence-transformers==2.2.2
+huggingface-hub==0.20.3
+faiss-cpu==1.8.0
+numpy==1.26.4
+python-dotenv==1.0.1
+yandexcloud==0.300.0
+requests==2.32.3
+python-telegram-bot==21.5

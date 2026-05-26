@@ -1,0 +1,25 @@
+services:
+  streamlit:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - YANDEX_API_KEY=${YANDEX_API_KEY}
+      - YANDEX_FOLDER_ID=${YANDEX_FOLDER_ID}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - IT_CHAT_ID=${IT_CHAT_ID}
+    volumes:
+      - ./index_data:/app/index_data
+    restart: unless-stopped
+
+  telegram-bot:
+    build: .
+    command: python telegram_bot.py
+    environment:
+      - YANDEX_API_KEY=${YANDEX_API_KEY}
+      - YANDEX_FOLDER_ID=${YANDEX_FOLDER_ID}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - IT_CHAT_ID=${IT_CHAT_ID}
+    volumes:
+      - ./index_data:/app/index_data
+    restart: unless-stopped
